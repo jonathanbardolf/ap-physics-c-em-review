@@ -1,0 +1,27 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\begin{document}
+\begin{circuitikz}[font=\small]
+% Figure A
+\node[font=\bfseries] at (-0.6,3.6) {A};
+\draw (0,0) to[battery1, l={$\mathcal{E}=12$ V}] (0,3)
+      to[R, l={$R_1=2.0\ \Omega$}, i>^={$I_1$}] (3,3) -- (5,3)
+      to[R, l={$R_3=3.0\ \Omega$}, i>^={$I_3$}] (5,0) -- (0,0);
+\draw (3,3) to[R, l_={$R_2=6.0\ \Omega$}, i>_={$I_2$}] (3,0);
+\fill (3,3) circle (1.5pt) (3,0) circle (1.5pt);
+% Figure B
+\begin{scope}[xshift=9.8cm]
+\node[font=\bfseries] at (-0.6,3.6) {B};
+\draw (0,0) to[battery1, l={$\mathcal{E}=12$ V}] (0,3)
+      to[nos, l=$S$] (1.6,3)
+      to[R, l={$R_1=4.0\ \Omega$}] (3.6,3) -- (6,3)
+      to[R, l={$R_3=4.0\ \Omega$}] (6,1.5)
+      to[C, l={$C=50\ \mu$F}] (6,0) -- (0,0);
+\draw (3.6,3) to[R, l_={$R_2=8.0\ \Omega$}] (3.6,0);
+\fill (3.6,3) circle (1.5pt) (3.6,0) circle (1.5pt);
+\node[above] at (3.6,3) {$a$};
+\node[below] at (3.6,0) {$b$};
+\end{scope}
+\end{circuitikz}
+\end{document}

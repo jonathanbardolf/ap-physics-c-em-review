@@ -1,0 +1,11 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\begin{document}
+\begin{circuitikz}[font=\small]
+\draw (0,0) to[battery1, l={$\mathcal{E}=9.0$ V}] (0,3)
+      to[nos, l=$S$ (open)] (3.5,3)
+      to[C, l_=$C$] (3.5,0) -- (0,0);
+\draw (3.5,3) -- (5.5,3) to[rmeter, t=V] (5.5,0) -- (3.5,0);
+\end{circuitikz}
+\end{document}

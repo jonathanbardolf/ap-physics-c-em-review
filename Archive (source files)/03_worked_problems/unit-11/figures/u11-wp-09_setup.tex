@@ -1,0 +1,9 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{circuitikz}[>=Stealth, font=\small]
+\draw (0,0) to[C, l_={$C$}] (0,3) to[normal open switch, l={S}] (3,3) to[R, l={$R$}] (3,0) -- (0,0);
+\node[left] at (-0.3,1.85) {$+Q_0$}; \node[left] at (-0.3,1.15) {$-Q_0$};
+\end{circuitikz}
+\end{document}

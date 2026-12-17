@@ -1,0 +1,17 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,decorations.markings,patterns}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[blue!6] (-0.6,-0.6) rectangle (6.6,3.6);
+\foreach \x in {-0.2,0.8,...,6.4} \foreach \y in {-0.2,0.8,...,3.4} {\odotB{(\x,\y)}}
+\draw[very thick, orange!70!black] (0.5,0.5) rectangle (5.5,2.5);
+\draw[<->] (0.5,0.1) -- (5.5,0.1) node[midway, fill=blue!6, inner sep=1pt] {0.25 m};
+\draw[<->] (7.0,0.5) -- (7.0,2.5) node[midway, right] {0.15 m}; \draw[dashed] (5.5,0.5) -- (7.1,0.5); \draw[dashed] (5.5,2.5) -- (7.1,2.5);
+\node[fill=white, inner sep=2pt] at (3,3.2) {$\vec B$ out of the page, $B(t)=0.80-0.20\,t$ (T)};
+\node[fill=white, inner sep=2pt] at (3,1.5) {loop, $R=0.50\ \Omega$};
+\end{tikzpicture}
+\end{document}

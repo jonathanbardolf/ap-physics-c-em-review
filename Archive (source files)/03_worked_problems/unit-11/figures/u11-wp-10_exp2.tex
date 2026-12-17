@@ -1,0 +1,9 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[american]{circuitikz}
+\begin{document}
+\begin{circuitikz}[font=\small]
+\draw (0,0) to[C, l={$C_2$}] (0,3) -- (1.2,3) to[normal open switch, l={S}] (2.8,3) -- (4,3) to[R, l={$R=47.0$ k$\Omega$}] (4,0) -- (0,0);
+\draw (0,3) -- (-1.8,3) to[rmeter, t=V] (-1.8,0) -- (0,0);
+\node[font=\footnotesize, align=center] at (-1.8,-0.6) {voltage sensor};
+\end{circuitikz}
+\end{document}

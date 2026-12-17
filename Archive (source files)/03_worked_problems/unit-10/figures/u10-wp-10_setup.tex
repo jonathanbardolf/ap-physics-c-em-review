@@ -1,0 +1,19 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[brown!30] (-1.2,-0.3) rectangle (6.9,0); \node[font=\footnotesize] at (3,-0.55) {wooden bench top};
+\fill[gray!60] (0.5,0) rectangle (4.5,0.12); \node[left, font=\footnotesize] at (0.45,0.06) {lower plate};
+\foreach \x in {0.7,4.1} \fill[black!25] (\x,0.12) rectangle (\x+0.2,0.55);
+\fill[gray!60] (0.5,0.55) rectangle (4.5,0.67); \node[left, font=\footnotesize] at (0.45,0.66) {upper plate};
+\node[font=\footnotesize] at (1.6,0.34) {air};
+\draw[<->] (2.6,0.12) -- (2.6,0.55); \node[right] at (2.6,0.34) {$d$};
+\node[font=\footnotesize, align=center] at (1.2,1.45) {nylon spacers (corners)};
+\draw[->] (1.0,1.2) -- (0.82,0.6);
+\draw[rounded corners] (5.4,1.3) rectangle (7.0,2.3); \node[font=\footnotesize, align=center] at (6.2,1.8) {capacitance\\meter};
+\draw (4.3,0.67) .. controls (4.5,1.7) .. (5.4,1.9);
+\draw (4.5,0.06) .. controls (5.8,0.06) .. (6.2,1.3);
+\end{tikzpicture}
+\end{document}

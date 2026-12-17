@@ -1,0 +1,29 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\begin{scope}
+\fill[gray!25] (0,-0.5) -- (5,-1.5) -- (5,1.5) -- (0,0.5) -- cycle;
+\draw (0,-0.5) -- (5,-1.5) (0,0.5) -- (5,1.5);
+\draw[fill=gray!40] (0,0) ellipse (0.15 and 0.5); \draw[fill=gray!40] (5,0) ellipse (0.45 and 1.5);
+\draw[dashed] (-0.8,0) -- (6.3,0); \node[right] at (6.3,0) {$x$};
+\draw[<->] (-0.45,0) -- (-0.45,0.5) node[midway,left] {$a$};
+\draw[<->] (5.8,0) -- (5.8,1.5) node[midway,right] {$b$};
+\draw[<->] (0,-1.9) -- (5,-1.9) node[midway,below] {$L$};
+\node[below] at (0,-0.55) {$x=0$};
+\fill[blue!40, opacity=0.6] (2.4,-0.98) rectangle (2.7,0.98); \node[above] at (2.55,1.0) {$dx$};
+\node[font=\bfseries] at (2.5,2.4) {Part A: truncated cone (side view)};
+\end{scope}
+\begin{scope}[xshift=10cm]
+\fill[gray!25, even odd rule] (0,0) circle (1.8) (0,0) circle (0.7);
+\draw (0,0) circle (1.8) (0,0) circle (0.7);
+\fill[blue!40, opacity=0.6, even odd rule] (0,0) circle (1.25) (0,0) circle (1.12);
+\draw[->] (0,0) -- (0.7,0) node[midway, above] {$a$};
+\draw[->] (0,0) -- (-1.27,-1.27) node[midway, above left] {$b$};
+\node at (0.45,1.0) {$dr$};
+\node[font=\bfseries] at (0,2.4) {Part B: end view of shell};
+\node[font=\footnotesize, align=center] at (0,-2.4) {length $L$ into the page;\\ current flows radially outward};
+\end{scope}
+\end{tikzpicture}
+\end{document}

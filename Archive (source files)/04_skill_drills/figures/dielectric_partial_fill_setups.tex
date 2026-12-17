@@ -1,0 +1,42 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\newcommand{\plates}{\draw[line width=2pt] (0,0) -- (3,0); \draw[line width=2pt] (0,2) -- (3,2);}
+% A: layer
+\begin{scope}
+\fill[blue!20] (0,0) rectangle (3,1); \plates
+\node at (1.5,0.5) {$\kappa$}; \node at (1.5,1.5) {air};
+\draw[<->] (3.3,0) -- (3.3,1) node[midway,right] {$d/2$};
+\draw[<->] (3.3,1) -- (3.3,2) node[midway,right] {$d/2$};
+\node[font=\bfseries] at (-0.4,2.3) {A};
+\node[font=\footnotesize] at (1.5,-0.45) {layer (slab parallel to plates)};
+\end{scope}
+% B: side by side
+\begin{scope}[xshift=5.3cm]
+\fill[blue!20] (0,0) rectangle (1.5,2); \plates
+\node at (0.75,1) {$\kappa$}; \node at (2.25,1) {air};
+\draw[<->] (0,-0.25) -- (1.5,-0.25) node[midway,below] {\footnotesize half the area};
+\node[font=\bfseries] at (-0.4,2.3) {B};
+\end{scope}
+% C: metal slab
+\begin{scope}[yshift=-3.6cm]
+\fill[gray!55] (0,0.7) rectangle (3,1.3); \plates
+\node at (1.5,1) {metal};
+\draw[<->] (3.3,0.7) -- (3.3,1.3) node[midway,right] {$t$};
+\draw[<->] (-0.3,0) -- (-0.3,2) node[midway,left] {$d$};
+\node[font=\bfseries] at (-0.4,2.3) {C};
+\node[font=\footnotesize] at (1.5,-0.45) {plate area $A$};
+\end{scope}
+% D: combo
+\begin{scope}[xshift=5.3cm, yshift=-3.6cm]
+\fill[orange!30] (0,0) rectangle (1.5,2); \fill[blue!20] (1.5,0) rectangle (3,1); \plates
+\draw[dashed] (1.5,0) -- (1.5,2);
+\node at (0.75,1) {$\kappa_1$}; \node at (2.25,0.5) {$\kappa_2$}; \node at (2.25,1.5) {air};
+\draw[<->] (3.3,0) -- (3.3,1) node[midway,right] {$d/2$};
+\node[font=\bfseries] at (-0.4,2.3) {D};
+\node[font=\footnotesize] at (1.5,-0.45) {each side is half the area};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% Panel A
+\begin{scope}
+\fill[gray!35, even odd rule] (0,0) circle (2.4) (0,0) circle (1.5);
+\draw[thick] (0,0) circle (2.4); \draw[thick] (0,0) circle (1.5);
+\fill (0,0) circle (1.2pt);
+\fill[red!75] (0.6,0.45) circle (3pt); \node[above] at (0.5,0.55) {$+6.0\ \mu$C};
+\node[font=\footnotesize, align=center] at (0,-2.85) {thick conducting shell,\\ net charge $-4.0\ \mu$C};
+\node[font=\bfseries] at (-2.4,2.4) {A};
+\end{scope}
+% Panel B
+\begin{scope}[xshift=6.5cm]
+\draw[thick, fill=gray!15] (0,0) circle (2.4);
+\fill[white] (0,0) circle (2.33);
+\draw[thick, fill=gray!40] (0,0) circle (0.8);
+\draw[->] (0,0) -- (150:0.8) node[pos=0.55, above] {$a$};
+\draw[->] (0,0) -- (210:2.4) node[pos=0.6, below] {$b$};
+\draw (0.8,0) -- (3.2,0);
+\draw (3.2,0) to[short] (3.2,-0.6) node[ground]{};
+\node[font=\footnotesize, align=center] at (0,-2.85) {thin conducting shell, charge $+9.0$ nC};
+\node[font=\footnotesize, align=left, anchor=west] at (2.5,0.5) {wire through\\ tiny hole};
+\node[font=\bfseries] at (-2.4,2.4) {B};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[gray!50] (0,0) circle (3.2); \fill[blue!12] (0,0) circle (3.0); \fill[gray!60] (0,0) circle (0.9);
+\draw (0,0) circle (3.0) (0,0) circle (3.2) (0,0) circle (0.9);
+\draw[->] (0,0) -- (0:0.9) node[pos=0.5, above] {$a$};
+\draw[->] (0,0) -- (210:3.0) node[pos=0.6, above] {$b$};
+\node[font=\footnotesize] at (0,1.7) {polyethylene, $\kappa=2.25$};
+\node[font=\footnotesize, anchor=west] at (2.6,2.5) {outer conductor ($-\lambda$)};
+\node[font=\footnotesize] at (0,-0.45) {$+\lambda$};
+\end{tikzpicture}
+\end{document}

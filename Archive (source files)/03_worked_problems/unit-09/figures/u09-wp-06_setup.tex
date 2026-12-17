@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,shadings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\shade[inner color=white, outer color=red!65] (0,0) circle (1.5);
+\draw (0,0) circle (1.5);
+\draw[thick, blue!70!black] (0,0) circle (3);
+\fill (0,0) circle (0.05); \node[below] at (0,-0.05) {$O$};
+\draw[->] (0,0) -- node[above, pos=0.55] {$R$} (1.5,0);
+\draw[->] (0,0) -- node[left, pos=0.8] {$2R$} (-2.121,2.121);
+\node[align=center] at (0,-0.75) {\scriptsize $\rho=\rho_0 r/R$};
+\node[blue!70!black, fill=white, inner sep=1pt] at (2.55,2.0) {$-Q$};
+\node[align=left, right] at (3.2,0) {thin shell,\ charge $-Q$\ (uniform)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{calc,arrows.meta,decorations.markings,patterns}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[gray!20] (0,0) -- (6,0) -- (0,3.464) -- cycle;
+\draw[very thick] (0,3.464) -- (6,0); \draw (0,0) -- (6,0);
+\draw (4.9,0) arc (180:150:1.1); \node at (4.55,0.25) {$\theta$};
+\foreach \x in {0.6,1.8,3.0,4.2,5.4,6.6} {\draw[->, blue!70!black, thick] (\x,0.2) -- (\x,4.6);}
+\node[blue!70!black, fill=white, inner sep=2pt] at (6.6,4.85) {$\vec B$ (vertical, up)};
+\fill[gray!60!black] (2.4,2.08) ++(120:0.17) circle (0.17);
+\node[anchor=south west] at (2.55,2.25) {rod (seen end-on)};
+\draw[->, very thick, red!70!black] (3.0,2.05) -- ++(-30:1.1) node[above right] {$\vec v$};
+\draw[thick] (0,3.464) -- ++(0.35,0.2); \draw[thick,fill=white] ($(0,3.464)+(0.35,0.2)+(-0.1,0.17)$) -- ++(0.2,-0.35) -- ++(0.35,0.2) -- ++(-0.2,0.35) -- cycle;
+\node[anchor=east] at (0.15,3.9) {$R$ (across rails)};
+\node[anchor=west] at (-1.9,2.0) {rails (side view)};
+\draw[->] (-1.6,0.3) -- (-1.0,0.3) node[right] {$+x$}; \draw[->] (-1.6,0.3) -- (-1.6,0.9) node[above] {$+y$}; \node at (-1.6,0.3) [below left] {$+z$ out};
+\end{tikzpicture}
+\end{document}

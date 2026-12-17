@@ -1,0 +1,29 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% --- collinear
+\begin{scope}
+\draw[->] (-2.6,0) -- (4.8,0) node[right] {$u$};
+\draw[line width=3pt, orange!70] (0,0) -- (4,0);
+\fill (-2,0) circle (1.8pt) node[above=2pt] {P};
+\node[below] at (0,-0.12) {$0$}; \node[below] at (4,-0.12) {$L$};
+\fill[blue] (2.6,0) circle (2pt); \node[blue, above] at (2.6,0.12) {$dq=\lambda\,du$};
+\draw[<->, gray] (-2,-0.7) -- (0,-0.7) node[midway, below] {$d$};
+\draw[<->, gray] (-2,-1.3) -- (2.6,-1.3) node[midway, below] {$r=d+u$};
+\node at (1.1,-2.3) {(a) collinear: every $dq$ on the line, $r=d+u$};
+\end{scope}
+% --- bisector
+\begin{scope}[xshift=9cm]
+\draw[->] (-2.7,0) -- (3,0) node[right] {$u$};
+\draw[line width=3pt, orange!70] (-2,0) -- (2,0);
+\node[below] at (-2,-0.12) {$-L/2$}; \node[below] at (2,-0.12) {$L/2$};
+\fill (0,2.2) circle (1.8pt) node[above=2pt] {P};
+\draw[<->, gray] (-0.25,0) -- (-0.25,2.2) node[midway, left] {$y$};
+\fill[blue] (1.2,0) circle (2pt); \node[blue, below] at (1.2,-0.12) {$dq$};
+\draw[dashed] (1.2,0) -- (0,2.2) node[pos=0.45, right] {$r=\sqrt{u^2+y^2}$};
+\node at (0,-1.3) {(b) bisector: $V$ is a scalar, no components};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[orange!25] (0,0) circle (1.5); \draw (0,0) circle (1.5);
+\draw[line width=2.5pt, gray] (0,0) circle (3);
+\foreach \a in {90,150,...,270} {\odotB{(\a+30:0.8)}} \odotB{(0,0)}
+\foreach \a in {0,30,...,330} {\otimesB{(\a+15:3.35)}}
+\draw[->] (0,0) -- (135:1.5) node[pos=0.8, left] {$R$}; \draw[->] (0,0) -- (210:3) node[pos=0.7, above] {$2R$};
+\fill (0.75,0) circle (2pt) node[above right=-1pt] {$P$};
+\node[align=left, right] at (3.8,0.6) {solid wire: current $I$ out of page,\\ $J=J_0(1-r/R)$};
+\node[align=left, right] at (3.8,-0.6) {thin shell at $2R$: current $I$ into page,\\ spread uniformly};
+\draw[->] (3.9,-2.4) -- (4.7,-2.4) node[right] {$+x$}; \draw[->] (3.9,-2.4) -- (3.9,-1.6) node[above] {$+y$};
+\end{tikzpicture}
+\end{document}

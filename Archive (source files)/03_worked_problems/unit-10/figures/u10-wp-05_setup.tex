@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw (0,0) to[battery1, l=$\Delta V_0$] (0,2.5) -- (1.5,2.5) to[normal open switch, l=S] (3,2.5) -- (4,2.5) -- (4,1.6);
+\fill[gray!60] (3.2,1.6) rectangle (4.8,1.5);
+\fill[gray!60] (3.2,0.9) rectangle (4.8,0.8);
+\draw (4,0.8) -- (4,0) -- (0,0);
+\draw[pattern=north east lines, pattern color=blue!50] (5.6,1.45) rectangle (7.2,0.95);
+\node[font=\footnotesize] at (6.4,0.6) {slab, $\kappa=3.0$};
+\draw[->] (5.5,1.2) -- (4.9,1.2);
+\draw[<->] (2.9,0.85) -- (2.9,1.55); \node[left] at (2.9,1.2) {$d$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\foreach \x in {0,0.3,...,6.0} \draw[thick, orange!80!black] (\x,-0.9) -- (\x+0.15,0.9);
+\fill[gray!35] (0,0.75) rectangle (6.15,1.05); \fill[gray!35] (0,-1.05) rectangle (6.15,-0.75); \node at (3,1.35) {windings hidden under tape};
+\draw[thick] (-1.5,0.1) -- (3,0.1) -- (3,-0.1) -- (-1.5,-0.1); \fill[blue!50] (2.8,-0.15) rectangle (3.1,0.15); \node[below] at (3,-0.15) {probe};
+\node[left] at (-1.5,0) {sensor rod};
+\draw (6.15,0.9) -- (7,0.9) -- (7,2) -- (8,2); \draw (0,-0.9) -- (-0.5,-0.9) -- (-0.5,-2) -- (8.8,-2) -- (8.8,1.0);
+\draw (8,2) rectangle (9.6,1.0); \node at (8.8,1.5) {\small supply};
+\draw (4,-2) circle (0.3) node {A};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,13 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,shadings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw[->] (-2.6,0) -- (2.8,0) node[right] {$x$};
+\draw[->] (0,-0.8) -- (0,2.6) node[above] {$y$};
+\draw[line width=2.2pt, red!70] (2,0) arc (0:180:2);
+\fill (0,0) circle (0.06); \node[below left] at (0,0) {$O$};
+\draw[->] (0,0) -- node[above, sloped] {$R$} (1.414,1.414);
+\node[red!70!black] at (-1.85,1.6) {$+Q$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[american]{circuitikz}
+\begin{document}
+\begin{circuitikz}[font=\small]
+\draw (0,0) to[battery1, l={$\mathcal{E}$}, invert] (0,1.6) to[R, l={$r$}] (0,3.2) -- (0,3.6) node[ocirc]{} node[above]{X};
+\draw (0,-0.4) node[ocirc]{} node[below]{Y} -- (0,0);
+\draw[dashed, gray] (-0.8,-0.2) rectangle (0.8,3.4); \node[gray, font=\footnotesize] at (1.4,1.6) {battery};
+\draw (0,3.6) -- (1.6,3.6) to[normal open switch, l={S}] (3.4,3.6) to[R, l={$R$}] (6,3.6) to[C, l={$C$}] (6,-0.4) -- (0,-0.4);
+\draw (0,3.6) -- (-2.5,3.6) to[rmeter, t=V] (-2.5,-0.4) -- (0,-0.4);
+\end{circuitikz}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,angles,quotes,3d}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw[->] (-5.2,0) -- (6.3,0) node[right] {$x$};
+\foreach \cx/\lab in {-2/{x=-R}, 2/{x=+R}} {
+  \draw[line width=1.6pt, red!70] (\cx,0) ellipse (0.55 and 2);
+  \node[below] at (\cx,-2.05) {$\lab$};
+  \node[red!70] at ({\cx+0.75},1.9) {$+Q$};
+}
+\draw[->] (2,0) -- (2,2) node[pos=0.55, right] {$R$};
+\fill (0,0) circle (0.07); \node[below] at (0,-0.08) {$O$};
+\fill (1,0) circle (0.07); \node[below] at (1,-0.08) {$P$};
+\fill (4,0) circle (0.07); \node[below] at (4,-0.08) {$S$};
+\node[above, font=\footnotesize] at (1,0.05) {$R/2$}; \node[above, font=\footnotesize] at (4,0.05) {$2R$}; \fill (2,0) circle (0.07); \node[below right] at (2,-0.05) {$T$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,13 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw[line width=2pt, decoration={markings, mark=at position 0.85 with {\arrow{Stealth}}}, postaction={decorate}] (0,-2) -- (0,2.4) node[above] {$I=6.00$ A};
+\draw[thick] (2.5,0) -- (6,0); \fill[blue!50] (2.35,-0.15) rectangle (2.65,0.15); \node[above] at (2.5,0.15) {probe}; \node[right] at (6,0) {sensor};
+\draw[<->] (0,-0.6) -- (2.5,-0.6) node[midway, below] {$r$};
+\node at (0.0,-2.4) {long straight wire};
+\end{tikzpicture}
+\end{document}

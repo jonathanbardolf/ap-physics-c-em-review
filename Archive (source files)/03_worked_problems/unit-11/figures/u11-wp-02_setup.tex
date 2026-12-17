@@ -1,0 +1,10 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{circuitikz}[>=Stealth, font=\small]
+\draw (0,0) to[battery1, l={12 V}, invert] (0,4) to[lamp, l={A}] (3,4) -- (6,4)
+ to[lamp, l={C}] (6,2) to[lamp, l={D}] (6,0) -- (0,0);
+\draw (3,4) to[lamp, l={B}, *-*] (3,0);
+\end{circuitikz}
+\end{document}

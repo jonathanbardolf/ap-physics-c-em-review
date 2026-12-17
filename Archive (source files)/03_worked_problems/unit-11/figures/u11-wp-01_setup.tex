@@ -1,0 +1,16 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[orange!40] (0,-0.5) rectangle (5,0.5); \draw (0,-0.5) rectangle (5,0.5);
+\fill[orange!40] (5,-0.25) rectangle (10,0.25); \draw (5,-0.25) rectangle (10,0.25);
+\node at (2.5,0.85) {Section 1: diameter 2.0 mm}; \node at (7.5,0.6) {Section 2: diameter 1.0 mm};
+\draw[<->] (0,-0.9) -- (5,-0.9) node[midway, below] {2.0 m};
+\draw[<->] (5,-0.9) -- (10,-0.9) node[midway, below] {2.0 m};
+\draw[->, very thick] (-1.4,0) -- (-0.3,0) node[midway, above] {$I$};
+\draw[->, very thick] (10.3,0) -- (11.4,0) node[midway, above] {$I$};
+\fill (0,0) circle (1.5pt) node[left=3pt, yshift=-8pt] {$P$}; \fill (10,0) circle (1.5pt) node[right=3pt, yshift=-8pt] {$Q$};
+\fill (5,0) circle (1.5pt) node[above right=1pt] {$M$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,angles,quotes,3d}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[blue!20, even odd rule] (0,0) circle (3) (0,0) circle (2.1);
+\draw (0,0) circle (3); \draw (0,0) circle (2.1);
+\shade[inner color=red!70, outer color=red!10] (0,0) circle (1.1); \draw (0,0) circle (1.1);
+\fill (0,0) circle (0.04);
+\draw[->] (0,0) -- (-20:1.1) node[pos=0.7, below] {$a$};
+\draw[->] (0,0) -- (160:2.1) node[pos=0.6, above] {$b$};
+\draw[->] (0,0) -- (250:3) node[pos=0.85, right] {$c$};
+\node[font=\footnotesize, align=left] at (5.6,0.7) {inner cylinder ($r<a$):\\$\rho=C/r$};
+\node[font=\footnotesize, align=left] at (5.6,-0.7) {cylindrical shell ($b<r<c$):\\uniform $\rho_s$};
+\node[font=\footnotesize] at (0,-3.4) {cross-section; axis out of page};
+\end{tikzpicture}
+\end{document}

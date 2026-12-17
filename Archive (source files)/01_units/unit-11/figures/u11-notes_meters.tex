@@ -1,0 +1,14 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{circuitikz}[>=Stealth, font=\small]
+\draw (0,0) to[battery1, l={$\mathcal{E}$}, invert] (0,1.6) to[R, l={$r$}] (0,3.4)
+      to[rmeter, t=A, i>^={$I$}] (3.5,3.4)
+      to[R, l={$R$}, *-*] (3.5,0) -- (0,0);
+\draw[dashed, gray] (-0.9,-0.3) rectangle (0.9,3.0);
+\node[gray, font=\footnotesize] at (0,-0.6) {real battery};
+\draw (3.5,3.4) -- (5.3,3.4) to[rmeter, t=V] (5.3,0) -- (3.5,0);
+\node[font=\footnotesize, align=left, right] at (5.9,1.7) {ammeter: in series\\(ideal: zero resistance)\\[3pt] voltmeter: in parallel\\(ideal: infinite resistance)};
+\end{circuitikz}
+\end{document}

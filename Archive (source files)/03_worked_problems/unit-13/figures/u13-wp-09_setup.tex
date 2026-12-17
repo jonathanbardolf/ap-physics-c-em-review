@@ -1,0 +1,22 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,decorations.markings,patterns}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[blue!7] (0,0) rectangle (4,3); \fill[red!7] (4,0) rectangle (6,3);
+\foreach \x in {0.4,1.2,...,3.7} \foreach \y in {0.4,1.4,2.4} {\otimesB{(\x,\y)}}
+\foreach \x in {4.5,5.5} \foreach \y in {0.4,1.4,2.4} {\odotB{(\x,\y)}}
+\draw[dashed] (0,-0.3) -- (0,3.3); \draw[dashed] (4,-0.3) -- (4,3.3); \draw[dashed] (6,-0.3) -- (6,3.3);
+\node at (2,3.5) {region 1: $\vec B$ into page}; \node at (5.1,3.5) {region 2: $\vec B$ out};
+\draw[very thick, orange!70!black] (-2.6,0.5) rectangle (-0.6,2.5);
+\draw[<->] (-2.6,0.2) -- (-0.6,0.2) node[midway, below] {$s$};
+\draw[->, very thick, red!70!black] (-0.5,1.9) -- (0.15,1.9) node[above left] {$\vec v$};
+\draw[->] (-3,-0.8) -- (7,-0.8) node[right] {$x$};
+\foreach \x/\l in {0/0,2/s,4/2s,6/3s} {\draw (\x,-0.7) -- (\x,-0.9) node[below] {$\l$};}
+\draw (-0.6,-0.7) -- (-0.6,-0.9) node[below] {$x_f$};
+\node[anchor=east] at (-2.7,2.2) {loop};
+\end{tikzpicture}
+\end{document}

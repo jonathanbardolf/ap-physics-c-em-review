@@ -1,0 +1,27 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz,amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% long wire
+\draw[line width=1.6pt] (-0.8,0) -- (6.2,0);
+\draw[->, line width=1.2pt, red] (4.6,0.25) -- (5.8,0.25) node[above] {$I$};
+\node[left] at (-0.8,0) {long wire};
+% loop from r=d to r=d+b below the wire
+\def\d{1.0} \def\bb{2.4}
+\draw[thick, blue!70!black] (1,-\d) rectangle (4,-\d-\bb);
+% strip
+\fill[orange!40] (1,-2.0) rectangle (4,-2.3);
+\draw[orange!80!black] (1,-2.0) -- (4,-2.0) (1,-2.3) -- (4,-2.3);
+\node[right] at (4.5,-2.15) {strip: $dA=a\,dr$};
+% dimensions
+\draw[<->, gray] (0.55,0) -- (0.55,-\d) node[midway, left] {$d$};
+\draw[<->, gray] (0.55,-\d) -- (0.55,-\d-\bb) node[midway, left] {$b$};
+\draw[<->, gray] (1,-3.75) -- (4,-3.75) node[midway, below] {$a$};
+\draw[<->, gray] (4.35,0) -- (4.35,-2.15) node[pos=0.35, right] {$r$};
+% B into page marks
+\foreach \p in {(1.6,-1.45),(2.5,-1.45),(3.4,-1.45),(1.6,-2.8),(2.5,-2.8),(3.4,-2.8)}
+  \node at \p {$\otimes$};
+\node[right] at (4.5,-1.3) {$\vec B$ into page, $B=\dfrac{\mu_0 I}{2\pi r}$};
+\end{tikzpicture}
+\end{document}

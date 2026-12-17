@@ -1,0 +1,49 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\outof}[1]{\draw (#1) circle (0.13); \fill (#1) circle (0.035);}
+\newcommand{\into}[1]{\draw (#1) circle (0.13); \draw ($(#1)+(-0.09,-0.09)$) -- ($(#1)+(0.09,0.09)$); \draw ($(#1)+(-0.09,0.09)$) -- ($(#1)+(0.09,-0.09)$);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ---- long wire, cross-section
+\begin{scope}
+\fill[orange!25] (0,0) circle (0.8); \draw[orange!80!black] (0,0) circle (0.8);
+\outof{0,0} \node[below=3pt] at (0,-0.05) {$I$};
+\draw[blue, dashed, thick] (0,0) circle (1.6);
+\draw[blue, dashed] (0,0) circle (0.5);
+\draw[->, red, thick] (1.6,0) -- (1.6,0.9) node[right] {$\vec B$};
+\draw[->, red, thick] (-1.6,0) -- (-1.6,-0.9);
+\draw[gray,->] (0,0) -- (135:1.6) node[pos=0.75, above right=-2pt] {$r$};
+\draw[gray] (0,0) -- (-30:0.8); \node[gray] at (-30:1.0) {\scriptsize $R$};
+\node[align=center] at (0,-2.4) {(a) Wire, current $\odot$: circle of radius $r$;\\$\vec B$ tangent, counterclockwise};
+\end{scope}
+% ---- coax cross-section
+\begin{scope}[xshift=6.0cm]
+\fill[orange!25, even odd rule] (0,0) circle (1.6) (0,0) circle (1.25);
+\draw[orange!80!black] (0,0) circle (1.6); \draw[orange!80!black] (0,0) circle (1.25);
+\fill[orange!25] (0,0) circle (0.5); \draw[orange!80!black] (0,0) circle (0.5);
+\outof{0,0}
+\into{0,1.42}
+\into{0,-1.42}
+\into{1.42,0}
+\into{-1.42,0}
+\draw[blue, dashed, thick] (0,0) circle (0.9);
+\draw[blue, dashed, thick] (0,0) circle (2.0);
+\draw[gray] (0,0) -- (-45:0.5); \node[gray] at (-45:0.68) {\scriptsize $a$};
+\draw[gray] (0,0) -- (-135:1.25); \node[gray] at (-135:1.08) {\scriptsize $b$};
+\draw[gray] (0,0) -- (-160:1.6); \node[gray] at (-160:1.76) {\scriptsize $c$};
+\node[blue] at (-0.6,0.55) {\scriptsize 1}; \node[blue] at (1.95,1.0) {\scriptsize 2};
+\node[align=center] at (0,-2.4) {(b) Coax: $+I$ in core ($\odot$), $-I$ in shell ($\otimes$).\\Loop 1: $I_{\rm enc}=I$. Loop 2: $I_{\rm enc}=0$};
+\end{scope}
+% ---- solenoid side view
+\begin{scope}[xshift=12.2cm]
+\foreach \x in {-1.8,-1.2,...,1.81} { \outof{\x,0.9} \into{\x,-0.9} }
+\draw[blue, dashed, thick] (-0.9,0.0) rectangle (0.9,1.6);
+\draw[->, red, thick] (-1.6,-0.45) -- (-0.4,-0.45) node[right] {$\vec B$ inside};
+\draw[->, red, thick] (-1.5,0.3) -- (-0.95,0.3);
+\node[blue, above] at (0,1.6) {$B\approx0$ outside};
+\node[blue, above] at (0,0) {\scriptsize side $\ell$};
+\node[align=center] at (0,-2.4) {(c) Solenoid: rectangle, one long side\\inside; encloses $n\ell$ turns};
+\end{scope}
+\end{tikzpicture}
+\end{document}

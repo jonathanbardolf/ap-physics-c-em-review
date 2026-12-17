@@ -1,0 +1,19 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,decorations.markings,patterns}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[blue!6] (0,-0.3) rectangle (7,2.8);
+\foreach \x in {0.6,1.6,...,6.6} \foreach \y in {0.2,1.2,2.2} {\otimesB{(\x,\y)}}
+\draw[very thick] (0,0) -- (7,0); \draw[very thick] (0,2.5) -- (7,2.5);
+\draw (0,0) to[R, l=$R$] (0,2.5);
+\draw[line width=3pt, gray!70!black] (3.5,-0.15) -- (3.5,2.65);
+\draw[->, very thick, red!70!black] (3.6,1.7) -- (4.9,1.7) node[right, fill=white, inner sep=1pt] {$\vec v_0$};
+\draw[<->] (7.4,0) -- (7.4,2.5) node[midway, right] {$L$};
+\node[fill=white, inner sep=2pt] at (5.6,3.1) {$\vec B$ into the page};
+\node at (3.5,-0.5) {rod, mass $m$};
+\end{tikzpicture}
+\end{document}

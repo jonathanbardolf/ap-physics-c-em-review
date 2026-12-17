@@ -1,0 +1,36 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% --- rod bisector
+\begin{scope}
+\draw[line width=3pt, orange!70] (-2,0) -- (2,0);
+\draw[->] (-2.6,0) -- (2.8,0) node[right] {$x$};
+\node[below] at (-2,-0.1) {$-L/2$}; \node[below] at (2.2,-0.1) {$L/2$};
+\fill (0,2) circle (1.5pt) node[right=2pt] {P};
+\draw[<->, gray] (-0.25,0) -- (-0.25,2) node[midway, left] {$y$};
+\fill[blue] (1.0,0) circle (2pt); \node[blue, below] at (0.8,-0.1) {$dq=\lambda\,dx$};
+\draw[dashed] (1.0,0) -- (0,2) node[pos=0.45, right] {$r$};
+\draw[->, red, thick] (0,2) -- (-0.54,3.07) node[left] {$d\vec E$};
+\draw[->, red, dashed] (0,2) -- (0,3.07) node[above] {$dE_y$};
+\draw[->, red, dashed] (0,2) -- (-0.54,2);
+\draw (0,2.45) arc (90:121:0.45); \node at (-0.15,2.65) {\scriptsize$\theta$};
+\node at (0,-1.2) {Rod, perpendicular bisector: $x$-parts cancel in $\pm x$ pairs};
+\end{scope}
+% --- ring axis
+\begin{scope}[xshift=7.2cm]
+\draw[orange!70, line width=2.5pt] (0,0) ellipse (0.45 and 1.4);
+\draw[->] (-0.8,0) -- (4,0) node[right] {$x$};
+\fill (2.6,0) circle (1.5pt) node[below] {P};
+\fill[blue] (0,1.4) circle (2pt) node[above left] {$dq$};
+\draw[<->, gray] (0,0) -- (0,1.4) node[pos=0.5, left] {$R$};
+\draw[dashed] (0,1.4) -- (2.6,0) node[midway, above right] {$r=\sqrt{x^2+R^2}$};
+\draw[<->, gray] (0,-0.6) -- (2.6,-0.6) node[midway, below] {$x$};
+\draw[->, red, thick] (2.6,0) -- (3.66,-0.57) node[right] {$d\vec E$};
+\draw[->, red, dashed] (2.6,0) -- (3.66,0);
+\draw (3.05,0) arc (0:-28:0.45); \node at (3.25,-0.13) {\scriptsize$\theta$};
+\node at (1.5,-1.9) {Ring axis: perpendicular parts cancel around the ring};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,angles,quotes,3d}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw[->] (-1,0) -- (6.3,0) node[right] {$x$ (m)};
+\draw[->] (0,-0.8) -- (0,7) node[above] {$y$ (m)};
+\fill[red!70] (0,0) circle (0.18); \node[white] at (0,0) {\tiny +};
+\node[below left] at (0,-0.1) {$q_1=+4.0\ \mu\mathrm{C}$};
+\fill[blue!70] (4.5,0) circle (0.18); \node[white] at (4.5,0) {\tiny $-$};
+\node[below] at (4.5,-0.25) {$q_2=-1.0\ \mu\mathrm{C}$};
+\fill (0,6) circle (0.07); \node[right] at (0.1,6.15) {$P$};
+\draw[dashed, gray] (0,6) -- (4.5,0);
+\node[above right] at (4.6,0.12) {$x=0.30$};
+\draw (-0.1,6) -- (0.1,6); \node[left] at (-0.1,6) {$0.40$};
+\end{tikzpicture}
+\end{document}

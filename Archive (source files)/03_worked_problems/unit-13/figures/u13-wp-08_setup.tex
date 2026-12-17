@@ -1,0 +1,18 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,decorations.markings,patterns}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw (0,0) to[battery1, l=$\mathcal E$] (0,3) to[R, l=$R$] (3,3);
+\draw (3,3) -- (3.3,3); \fill (3.3,3) circle (2pt) node[above] {1};
+\draw (4,3) -- (4.2,2.6) node[right] {$S$}; \fill (4,3) circle (2pt);
+\draw[thick] (4,3) -- (3.35,3.25);
+\fill (4.7,3) circle (2pt) node[above] {2};
+\draw (4,3) -- (4,3);
+\draw (4,3) -- (4,2.2) to[L, l=$L$] (4,0.3) -- (4,0) -- (0,0);
+\draw (4.7,3) -- (6.5,3) to[C, l=$C$] (6.5,0) -- (4,0);
+\end{tikzpicture}
+\end{document}

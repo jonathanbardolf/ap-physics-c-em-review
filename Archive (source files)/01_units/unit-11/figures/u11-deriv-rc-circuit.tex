@@ -1,0 +1,16 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{circuitikz}[>=Stealth, font=\small]
+\draw (0,0) to[battery1, l={$\mathcal{E}$}, invert] (0,3) -- (1.2,3) node[ocirc]{} node[above]{a};
+\draw (1.2,1.6) node[ocirc]{} node[left]{b} -- (1.2,0);
+\draw[thick] (2.4,3) -- (1.25,3.25);
+\draw[thick, dashed, gray] (2.4,3) -- (1.3,1.7);
+\node[ocirc] at (2.4,3) {}; \node[above] at (2.4,3.1) {S};
+\draw (2.4,3) to[R, l={$R$}, i>^={$I$}] (5,3)
+      to[C, l_={$C$}] (5,0) -- (0,0);
+\node[right] at (5.3,1.85) {$+q$}; \node[right] at (5.3,1.15) {$-q$};
+\node[right, align=left, font=\footnotesize] at (6.4,1.5) {S to a: charging\\S to b: discharging\\(battery out of the loop)};
+\end{circuitikz}
+\end{document}

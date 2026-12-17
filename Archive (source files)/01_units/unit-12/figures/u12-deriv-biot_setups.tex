@@ -1,0 +1,47 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\outof}[1]{\draw (#1) circle (0.13); \fill (#1) circle (0.035);}
+\newcommand{\into}[1]{\draw (#1) circle (0.13); \draw ($(#1)+(-0.09,-0.09)$) -- ($(#1)+(0.09,0.09)$); \draw ($(#1)+(-0.09,0.09)$) -- ($(#1)+(0.09,-0.09)$);}
+\usetikzlibrary{calc}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ---- segment on perpendicular bisector
+\begin{scope}
+\draw[line width=2.5pt, orange!70] (-2,0) -- (2,0);
+\draw[->, very thick, orange!90!black] (-1.6,0.25) -- (-0.8,0.25) node[above] {$I$};
+\node[below] at (-2,-0.1) {$-L/2$}; \node[below] at (2,-0.1) {$L/2$};
+\outof{0,2} \node[right=4pt] at (0,2) {P: $d\vec B$ out of page ($\odot$)};
+\draw[<->, gray] (-0.3,0) -- (-0.3,2) node[midway, left] {$y$};
+\fill[blue] (1.1,0) circle (2pt); \node[blue, below] at (1.0,-0.45) {$d\vec\ell=dx\,\hat x$};
+\draw[dashed] (1.1,0) -- (0,2) node[pos=0.5, right] {$r=\sqrt{x^2+y^2}$};
+\draw (0.8,0) arc (180:119:0.3); \node at (0.62,0.32) {\scriptsize$\theta$};
+\node at (0,-1.35) {(a) Straight segment: every $d\vec B$ at P is $\odot$};
+\end{scope}
+% ---- arc at centre
+\begin{scope}[xshift=6.6cm]
+\fill (0,0) circle (1.5pt) node[below left] {C};
+\outof{-0.45,0.35} \node[left] at (-0.6,0.35) {$\vec B$ at C};
+\draw[line width=2.5pt, orange!70] (1.8,0) arc (0:120:1.8);
+\draw[thick, orange!90!black, -{Stealth[length=7pt]}] (1.8,0) arc (0:55:1.8);
+\node[orange!90!black] at (1.75,1.35) {$I$};
+\draw[orange!70, line width=1pt] (0,0) -- (1.8,0); \draw[orange!70, line width=1pt] (0,0) -- (120:1.8);
+\draw (0.5,0) arc (0:120:0.5); \node at (60:0.75) {$\phi$};
+\node[gray, below] at (1.2,0) {$R$};
+\node[align=center] at (0.4,-1.1) {(b) Arc: $d\vec\ell\perp\hat r$; straight leads\\ point at C, so give $0$};
+\end{scope}
+% ---- loop axis
+\begin{scope}[xshift=11.4cm]
+\draw[orange!70, line width=2.5pt] (0,0) ellipse (0.45 and 1.4);
+\outof{0,1.4} \into{0,-1.4}
+\node[left] at (-0.2,1.55) {$I$};
+\draw[->] (-0.8,0) -- (4.2,0) node[right] {$x$};
+\fill (2.6,0) circle (1.5pt) node[below] {P};
+\draw[dashed] (0,1.4) -- (2.6,0) node[midway, above right] {$r$};
+\draw[<->, gray] (-0.65,0) -- (-0.65,1.4) node[midway, left] {$R$};
+\draw[->, red, thick] (2.6,0) -- (3.26,1.23) node[above] {$d\vec B$};
+\draw[->, red, dashed] (2.6,0) -- (3.26,0) node[below right=-2pt] {$dB_x$};
+\node[align=center] at (1.6,-1.95) {(c) Loop axis: $d\vec B\perp\vec r$; the\\ $y$-parts cancel around the loop};
+\end{scope}
+\end{tikzpicture}
+\end{document}

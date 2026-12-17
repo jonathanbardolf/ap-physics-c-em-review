@@ -1,0 +1,12 @@
+# Unit 11 resources (ranked)
+
+All links returned HTTP 200 when checked (2026-12-11). None needs a login. Left out: PhET Circuit Construction Kit (AC) (its AC mode is beyond Unit 11), two MIT index pages that only link to items listed below, and MIT Problem Solving 9 (it covers driven LRC circuits, beyond AP scope).
+
+| # | Resource | Type / length | CED topics | Why it's worth it |
+|---|---|---|---|---|
+| 1 | [OpenStax University Physics Vol. 2, Ch. 10: Direct-Current Circuits](https://openstax.org/books/university-physics-volume-2/pages/10-introduction) | free textbook chapter (10.1–10.5) | 11.2, 11.5–11.8 | emf and internal resistance, series/parallel, Kirchhoff's rules, meters, and RC circuits solved from the loop rule. Skip 10.6 (household wiring). CC BY. |
+| 2 | [OpenStax University Physics Vol. 2, Ch. 9: Current and Resistance](https://openstax.org/books/university-physics-volume-2/pages/9-introduction) | free textbook chapter | 11.1, 11.3, 11.4 | Drift velocity, current density, resistivity and $R=\rho L/A$, power. Use it alongside `derivations.md` (resistance section). CC BY. |
+| 3 | [Flipping Physics: Unit 11 playlist (YouTube)](https://www.youtube.com/playlist?list=PLPyapQSxH6mZabWn6tCgB0Wy7UiC9A4T9) | video playlist (length not stated) | 11.2–11.8 | Short AP-C videos on circuits, Kirchhoff's rules and RC circuits. Good first pass before doing problems. |
+| 4 | [PhET: Circuit Construction Kit (DC)](https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc) | interactive simulation | 11.1–11.7 | Build circuits and place real ammeters and voltmeters. Quick way to test brightness and meter-placement predictions. |
+| 5 | [MIT OCW 8.02 (Spring 2007): Problem Solving 8, Circuits](https://www.ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/solving08) | problem session PDF, 6 pp. | 11.5–11.8 | RC circuit worked in short questions: $t=0$ and $t\to\infty$ behaviour, then a loop-rule differential equation for $q$, the exact skill readers keep docking. Solution key not confirmed. CC BY-NC-SA (not checked on the page). |
+| 6 | [Flipping Physics combined AP C E&M lecture notes (PDF)](https://www.flippingphysics.com/uploads/2/1/1/0/21103672/ap_physics_c_electricy_and_magnetism_lecture_notes_-_all.pdf) | notes PDF, ~28 MB | 11.1–11.8 (whole course) | Printable notes that go with the videos (#3). No licence stated; free download, personal study only. |

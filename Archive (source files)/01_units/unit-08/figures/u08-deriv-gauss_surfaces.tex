@@ -1,0 +1,46 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% --- sphere
+\begin{scope}
+\shade[ball color=orange!40] (0,0) circle (1);
+\draw (0,0) circle (1);
+\draw[blue, dashed, thick] (0,0) circle (1.6);
+\draw[blue, dashed] (-1.6,0) arc (180:360:1.6 and 0.45);
+\draw[->] (0,0) -- (0.71,0.71) node[midway, above left, inner sep=1pt] {$R$};
+\draw[->, blue] (0,0) -- (200:1.6) node[pos=0.85, below=1pt] {$r$};
+\foreach \a in {30,90,150,210,270,330} \draw[->, red, thick] (\a:1.6) -- (\a:2.15);
+\node[red] at (40:2.35) {$\vec E$};
+\node at (0,-2.6) {Sphere: $\oint = E\,(4\pi r^2)$};
+\end{scope}
+% --- cylinder
+\begin{scope}[xshift=5.2cm]
+\fill[orange!30] (-0.35,-1.9) rectangle (0.35,1.9);
+\draw (-0.35,-1.9) -- (-0.35,1.9) (0.35,-1.9) -- (0.35,1.9);
+\draw[fill=orange!50] (0,1.9) ellipse (0.35 and 0.1);
+\draw[blue, dashed, thick] (-1.1,-1.1) -- (-1.1,1.1) (1.1,-1.1) -- (1.1,1.1);
+\draw[blue, dashed, thick] (0,1.1) ellipse (1.1 and 0.3);
+\draw[blue, dashed, thick] (0,-1.1) ellipse (1.1 and 0.3);
+\draw[->, blue] (0,1.1) -- (1.1,1.1) node[pos=0.6, below=1pt] {$r$};
+\draw[<->] (2.0,-1.1) -- (2.0,1.1) node[midway, right] {$L$};
+\foreach \y in {-0.6,0,0.6} {\draw[->, red, thick] (1.1,\y) -- (1.65,\y); \draw[->, red, thick] (-1.1,\y) -- (-1.65,\y);}
+\node[red] at (-1.85,0.6) {$\vec E$};
+\node[align=center] at (0,-2.6) {Cylinder: $\oint = E\,(2\pi r L)$\\[-1pt]\footnotesize caps: $\vec E\parallel$ cap $\Rightarrow$ 0};
+\end{scope}
+% --- plane
+\begin{scope}[xshift=10.2cm]
+\fill[orange!40] (-0.08,-1.9) -- (0.08,-1.5) -- (0.08,1.9) -- (-0.08,1.5) -- cycle;
+\draw (-0.08,-1.9) -- (0.08,-1.5) -- (0.08,1.9) -- (-0.08,1.5) -- cycle;
+\node at (0.35,1.75) {$\sigma$};
+\draw[blue, dashed, thick] (-1,0.5) -- (1,0.5) (-1,-0.5) -- (1,-0.5);
+\draw[blue, dashed, thick] (-1,0) ellipse (0.2 and 0.5);
+\draw[blue, dashed, thick] (1,0) ellipse (0.2 and 0.5);
+\node[blue] at (1,-0.8) {$A$};
+\draw[->, red, thick] (1.2,0) -- (1.9,0) node[right] {$\vec E$};
+\draw[->, red, thick] (-1.2,0) -- (-1.9,0) node[left] {$\vec E$};
+\node[align=center] at (0,-2.6) {Plane (pillbox): $\oint = 2EA$\\[-1pt]\footnotesize side: $\vec E\parallel$ side $\Rightarrow$ 0};
+\end{scope}
+\end{tikzpicture}
+\end{document}

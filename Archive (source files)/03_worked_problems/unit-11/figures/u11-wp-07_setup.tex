@@ -1,0 +1,10 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[american]{circuitikz}
+\begin{document}
+\begin{circuitikz}[font=\small]
+\draw (0,0) to[battery1, l={$\mathcal{E}=12$ V}, invert] (0,4) to[normal open switch, l={S}] (2,4) to[R, l={$R_1=2.0$ k$\Omega$}] (4.5,4) -- (11,4);
+\draw (4.5,4) to[R, l={$R_2=4.0$ k$\Omega$}, *-*] (4.5,0);
+\draw (7.6,4) to[C, l={$C_1=4.0\ \mu$F}, *-*] (7.6,0);
+\draw (11,4) to[C, l={$C_2=3.0\ \mu$F}] (11,2) to[C, l={$C_3=6.0\ \mu$F}] (11,0) -- (0,0);
+\end{circuitikz}
+\end{document}

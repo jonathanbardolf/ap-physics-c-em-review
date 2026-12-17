@@ -1,0 +1,25 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,angles,quotes,calc}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% panel A: edge view of tilted rectangle in uniform field
+\foreach \y in {0,0.6,...,3.0} \draw[->, red!70] (-0.5,\y) -- (4.2,\y);
+\node[red!70, right] at (4.2,1.5) {$\vec E$};
+\draw[line width=2.2pt, black!70] (1.0,0.3) -- ++(30:2.8);
+\draw (1.0,0.3) -- (2.6,0.3);
+\coordinate (Xo) at (1.0,0.3); \coordinate (Xp) at (2.6,0.3); \coordinate (Xt) at ($(1.0,0.3)+(30:2.8)$);
+\pic[draw, "$30^\circ$", angle eccentricity=1.45, angle radius=0.9cm] {angle = Xp--Xo--Xt};
+\node[align=center, font=\footnotesize] at (1.9,-0.55) {Figure 1: rectangle seen edge-on\\($0.30\ \mathrm{m}\times0.20\ \mathrm{m}$)};
+% panel B: cube with charge at a corner
+\begin{scope}[xshift=6.3cm, yshift=0.2cm]
+\coordinate (A) at (0,0); \coordinate (B) at (2.2,0); \coordinate (C) at (2.2,2.2); \coordinate (Dd) at (0,2.2);
+\coordinate (s) at (0.9,0.7);
+\draw[thick] (A) -- (B) -- (C) -- (Dd) -- cycle;
+\draw[thick] (B) -- ++(s) -- ++(0,2.2) -- (C); \draw[thick] (Dd) -- ++(s) -- ++(2.2,0);
+\draw[dashed] (A) -- ++(s) -- ++(2.2,0); \draw[dashed] (A) ++(s) -- ++(0,2.2);
+\fill[red!70] (A) circle (0.13); \node[below left] at (A) {$+q$};
+\node[font=\footnotesize] at (1.5,-0.55) {Figure 2: charge at a corner};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[gray!35, even odd rule] (0,0) circle (3.3) (0,0) circle (2.2);
+\draw[thick] (0,0) circle (3.3); \draw[thick] (0,0) circle (2.2);
+\draw[very thick] (0,0) circle (1.1);
+\fill[red!70] (0,0) circle (2.5pt); \node[below] at (0,-0.1) {$+q$};
+\draw[->] (0,0) -- (150:1.1) node[pos=0.6, above] {$R$};
+\draw[->] (0,0) -- (210:2.2) node[pos=0.75, below] {$2R$};
+\draw[->] (0,0) -- (-20:3.3) node[pos=0.85, below] {$3R$};
+\fill[white] (-0.15,2.18) rectangle (0.15,3.32);
+\draw[thick] (0,1.1) -- (0,4.0);
+\draw (0,4.0) -- (0.4,4.5); \fill (0,4.0) circle (1.2pt); \fill (0,4.6) circle (1.2pt); \node[right] at (0.45,4.3) {S};
+\draw (0,4.6) -- (0,4.8) -- (0.8,4.8) node[ground, rotate=90] {};
+\node[font=\footnotesize, anchor=west] at (3.0,2.6) {thick shell, net charge $+5q$};
+\node[font=\footnotesize, anchor=west] at (-0.9,-1.45) {thin shell};
+\node[font=\footnotesize, anchor=west] at (0.2,2.75) {hole};
+\end{tikzpicture}
+\end{document}

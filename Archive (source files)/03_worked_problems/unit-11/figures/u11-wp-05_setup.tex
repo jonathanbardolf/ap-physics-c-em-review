@@ -1,0 +1,8 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{circuitikz}[>=Stealth, font=\small]
+\draw (0,0) to[battery1, l={$\mathcal{E}=9.0$ V}, invert] (0,3) to[normal open switch, l={S}] (2.5,3) to[R, l={$R=20$ k$\Omega$}] (5.5,3) to[C, l={$C=50\ \mu$F}] (5.5,0) -- (0,0);
+\end{circuitikz}
+\end{document}

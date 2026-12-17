@@ -1,0 +1,15 @@
+import numpy as np, matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+fig,ax=plt.subplots(figsize=(6.5,3.8))
+r1=np.linspace(0,1,100); r2=np.linspace(1,2,100); r3=np.linspace(2,3,100); r4=np.linspace(3,4,100)
+f=lambda r:(35/19)/r**2-2*r/19
+ax.plot(r1,r1,'C0',lw=2); ax.plot(r2,1/r2**2,'C0',lw=2); ax.plot(r3,f(r3),'C0',lw=2); ax.plot(r4,-1/r4**2,'C0',lw=2)
+ax.axhline(0,color='k',lw=.8)
+for x in (1,2,3): ax.axvline(x,color='gray',ls=':',lw=.8)
+r0=2.596; ax.plot([r0],[0],'ro'); ax.annotate(r'$E_r=0$ at $r_0\approx2.60a$',(r0,0),(2.65,0.35),arrowprops=dict(arrowstyle='->'))
+ax.plot([1],[1],'ko'); ax.annotate(r'$kQ/a^2$',(1,1),(0.15,1.0))
+ax.plot([2],[0.25],'ko'); ax.annotate(r'$kQ/4a^2$',(2,.25),(1.35,0.45))
+ax.plot([3],[-1/9],'ko'); ax.annotate(r'$-kQ/9a^2$ (just outside $c$)',(3,-1/9),(2.2,-0.45),arrowprops=dict(arrowstyle='->'))
+ax.set_xticks([0,1,2,3,4]); ax.set_xticklabels(['0','$a$','$b=2a$','$c=3a$','$4a$'])
+ax.set_xlabel('$r$'); ax.set_ylabel(r'$E_r$ (units of $kQ/a^2$)'); ax.set_ylim(-0.6,1.15)
+plt.tight_layout(); plt.savefig('u08-wp-04_key_c.svg'); plt.savefig('u08-wp-04_key_c.png',dpi=90)

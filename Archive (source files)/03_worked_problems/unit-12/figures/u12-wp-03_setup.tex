@@ -1,0 +1,32 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\begin{scope}
+\node at (0,3.3) {Figure 1};
+\draw[very thick, decoration={markings, mark=at position 0.75 with {\arrow{Stealth}}}, postaction={decorate}] (-2,0) -- (2,0);
+\node[below] at (1.5,0) {$I$};
+\draw[dashed] (0,0) -- (0,2) ; \fill (0,2) circle (2pt) node[above] {$P$};
+\node[right] at (0,1) {$d$}; \draw[<->] (-2,-0.6) -- (0,-0.6) node[midway, below] {$L$}; \draw[<->] (0,-0.6) -- (2,-0.6) node[midway, below] {$L$};
+\fill (0,0) circle (1.5pt) node[below] {$M$};
+\end{scope}
+\begin{scope}[xshift=5.5cm]
+\node at (1.5,3.3) {Figure 2};
+\draw[very thick, decoration={markings, mark=at position 0.125 with {\arrow{Stealth}}, mark=at position 0.375 with {\arrow{Stealth}}, mark=at position 0.625 with {\arrow{Stealth}}, mark=at position 0.875 with {\arrow{Stealth}}}, postaction={decorate}] (0,0) -- (3,0) -- (3,3) -- (0,3) -- cycle;
+\fill (1.5,1.5) circle (2pt) node[below] {$C$}; \node[below] at (1.5,0) {$s$}; \node[right] at (3,1.5) {$s$}; \node at (1.5,-0.7) {current $I$};
+\end{scope}
+\begin{scope}[xshift=12cm, yshift=0.3cm]
+\node at (0,3.0) {Figure 3};
+\draw[very thick, decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}, postaction={decorate}] (1,0) arc (0:90:1);
+\draw[very thick, decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}, postaction={decorate}] (0,1) -- (0,2);
+\draw[very thick, decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}, postaction={decorate}] (0,2) arc (90:0:2);
+\draw[very thick, decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}, postaction={decorate}] (2,0) -- (1,0);
+\fill (0,0) circle (2pt) node[below left] {$O$};
+\draw[dashed] (0,0) -- (1,0); \draw[dashed] (0,0)--(0,1);
+\node[below] at (0.5,0) {$a$}; \node[below] at (1.5,0) {$a$}; \node at (1.9,1.9) {$I$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

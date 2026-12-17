@@ -1,0 +1,18 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\shade[ball color=gray!40] (0,0) circle (1);
+\fill (0,0) circle (1pt); \node[below] at (0,-0.05) {$O$};
+\fill[red!70] (3,0) circle (3pt); \node[above] at (3,0.1) {$+q$};
+\draw[<->] (0,0) -- (3,0) node[pos=0.65, above] {$D$};
+\draw[->] (0,0) -- (135:1) node[pos=0.55, above right] {$R$};
+\draw (-0.71,-0.71) -- (-1.4,-1.4) -- (-1.4,-1.7);
+\draw (-1.4,-1.7) -- (-1.1,-2.1); \fill (-1.4,-1.7) circle (1.2pt); \fill (-1.4,-2.2) circle (1.2pt);
+\node[left] at (-1.5,-1.95) {switch S};
+\draw (-1.4,-2.2) -- (-1.4,-2.5) node[ground] {};
+\node[font=\footnotesize] at (0.6,1.4) {neutral conducting sphere};
+\end{tikzpicture}
+\end{document}

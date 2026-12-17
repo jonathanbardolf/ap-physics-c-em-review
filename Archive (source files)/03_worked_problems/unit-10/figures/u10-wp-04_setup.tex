@@ -1,0 +1,13 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\shade[ball color=gray!40] (0,0) circle (0.5); \node at (0,-0.9) {A: radius $R$, $+4Q$};
+\shade[ball color=gray!40] (7,0) circle (1.5); \node at (7,-1.9) {B: radius $3R$, $-2Q$};
+\draw (0.5,0) -- (2.8,0); \fill (2.8,0) circle (1.2pt); \draw (2.8,0) -- (3.4,0.35); \fill (3.5,0) circle (1.2pt);
+\draw (3.5,0) -- (5.5,0); \node[above] at (3.1,0.35) {S};
+\node[font=\footnotesize] at (2.6,-0.45) {(very long thin wire)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,shadings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw[thick, red!70!black] (0,0) circle (1);
+\draw[thick, blue!70!black] (0,0) circle (2);
+\draw[thick, red!70!black] (0,0) circle (3);
+\fill (0,0) circle (0.05); \node[below] at (0,-0.05) {$O$};
+\draw[->] (0,0) -- node[above, pos=0.6] {$R$} (1,0);
+\draw[->] (0,0) -- node[left, pos=0.75] {$2R$} (0,2);
+\draw[->] (0,0) -- node[above, sloped, pos=0.8] {$3R$} (-2.121,-2.121);
+\node[red!70!black] at (0.85,1.0) {$+Q$};
+\node[blue!70!black, fill=white, inner sep=1pt] at (1.62,1.55) {$-2Q$};
+\node[red!70!black, fill=white, inner sep=1pt] at (2.35,2.25) {$+Q$};
+\end{tikzpicture}
+\end{document}

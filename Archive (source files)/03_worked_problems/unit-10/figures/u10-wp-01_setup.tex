@@ -1,0 +1,17 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[gray!35, even odd rule] (0,0) circle (3) (0,0) circle (2);
+\draw[thick] (0,0) circle (3); \draw[thick] (0,0) circle (2);
+\fill (0,0) circle (1.2pt); \node[below right] at (0,0) {$O$};
+\fill[blue!70] (-0.75,0) circle (3pt); \node[above] at (-0.75,0.1) {$q=-2.0\ \mu$C};
+\draw[<->] (-0.75,-0.35) -- (0,-0.35) node[midway, below] {\footnotesize $1.5$ cm};
+\draw[->] (0,0) -- ++(60:2) node[pos=0.6, right] {$a$};
+\draw[->] (0,0) -- ++(-30:3) node[pos=0.85, below] {$b$};
+\node[align=center, font=\footnotesize] at (0,-3.4) {conducting shell, net charge $+5.0\ \mu$C};
+\node[font=\footnotesize] at (0,-1.2) {empty cavity};
+\end{tikzpicture}
+\end{document}

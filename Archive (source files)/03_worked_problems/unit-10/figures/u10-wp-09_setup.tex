@@ -1,0 +1,18 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw[very thick] (0,0) circle (2.4);
+\shade[ball color=gray!40] (0,0) circle (1.2);
+\draw[->] (0,0) -- (160:1.2) node[pos=0.5, above] {$a$};
+\draw[->] (0,0) -- (-35:2.4) node[pos=0.8, below left] {$2a$};
+\node at (-0.2,-0.75) {$+Q$};
+\draw (1.70,1.70) -- (2.5,2.5); \fill (2.5,2.5) circle (1.2pt); \draw (2.5,2.5) -- (3.0,2.9); \fill (3.1,2.5) circle (1.2pt);
+\node[above] at (2.7,2.85) {S};
+\draw (3.1,2.5) -- (3.6,2.5) node[ground] {};
+\node[font=\footnotesize, anchor=west] at (2.5,-1.0) {thin conducting shell};
+\node[font=\footnotesize, anchor=west] at (2.5,-1.4) {(initially neutral)};
+\end{tikzpicture}
+\end{document}

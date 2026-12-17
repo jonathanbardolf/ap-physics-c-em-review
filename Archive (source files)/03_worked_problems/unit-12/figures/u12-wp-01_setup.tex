@@ -1,0 +1,16 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[blue!6] (0,-2.6) rectangle (6,2.6); \draw[thick] (0,-2.6) -- (0,2.6);
+\foreach \x in {0.6,1.6,...,5.6} \foreach \y in {-2.1,-1.1,...,2.0} {\otimesB{(\x,\y)}}
+\node[fill=white, inner sep=2pt] at (4.6,-2.35) {$\vec B$ into page, $B=0.40$ T};
+\node at (-2.0,2.3) {no field};
+\fill (0,0) circle (2pt) node[below left] {$O$};
+\draw[->, very thick, red!70!black] (-2.4,0) -- (-0.5,0) node[midway, above] {$\vec v$}; \fill[red!70!black] (-2.4,0) circle (3pt) node[left] {$\alpha$};
+\draw[->] (-2.2,-2) -- (-1.4,-2) node[right] {$+x$}; \draw[->] (-2.2,-2) -- (-2.2,-1.2) node[above] {$+y$};
+\end{tikzpicture}
+\end{document}

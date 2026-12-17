@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw (0,0) to[battery1, l=$\Delta V_0$, invert] (0,3) -- (1.2,3) to[normal closed switch, l=S] (2.6,3) -- (3.5,3) -- (3.5,2.4);
+\fill[gray!60] (2.5,2.4) rectangle (4.5,2.3); \node[right] at (4.6,2.35) {top plate};
+\fill[gray!60] (2.5,1.1) rectangle (4.5,1.0); \node[right] at (4.6,1.05) {bottom plate};
+\draw (3.5,1.0) -- (3.5,0) -- (0,0);
+\draw[<->] (2.2,1.1) -- (2.2,2.3); \node[left] at (2.2,1.7) {$x$};
+\fill (3.0,2.0) circle (2pt) node[left] {1};
+\fill (4.0,1.4) circle (2pt) node[right] {2};
+\fill (4.1,2.8) circle (2pt) node[right] {3};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\draw[->, gray] (-1.5,0) -- (11.5,0) node[right, black] {$x$};
+\draw[thick] (0,0) circle (0.3); \fill (0,0) circle (0.08); \node[above=8pt] at (0,0) {wire 1, $I_1=6.0$ A};
+\draw[thick] (8,0) circle (0.3); \draw[thick] (8,0)++(-0.21,-0.21) -- ++(0.42,0.42); \draw[thick] (8,0)++(-0.21,0.21) -- ++(0.42,-0.42); \node[above=8pt] at (8,0) {wire 2, $I_2=2.0$ A};
+\fill (4,0) circle (2pt) node[below=3pt] {$P$};
+\draw[<->] (0,-0.9) -- (4,-0.9) node[midway, below] {4.0 cm}; \draw[<->] (4,-0.9) -- (8,-0.9) node[midway, below] {4.0 cm};
+\node[below=3pt] at (0,-0.3) {$x=0$}; \draw[->] (10.2,1.2) -- (10.2,2.0) node[above] {$+y$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\odotB}[1]{\draw #1 circle (0.11); \fill #1 circle (0.03);}
+\newcommand{\otimesB}[1]{\draw #1 circle (0.11); \draw #1 ++(-0.078,-0.078) -- ++(0.156,0.156); \draw #1 ++(-0.078,0.078) -- ++(0.156,-0.156);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\fill[blue!6] (0,-0.5) rectangle (5,0.5); \foreach \x in {0.5,1.5,...,4.5} {\otimesB{(\x,0.22)} \otimesB{(\x,-0.22)}}
+\draw[line width=2pt] (0,0.5) -- (5,0.5); \draw[line width=2pt] (0,-0.5) -- (5,-0.5);
+\node[left] at (0,0.5) {$+$ plate}; \node[left] at (0,-0.5) {$-$ plate};
+\node[align=center] at (2.5,-1.3) {velocity selector:\\ $\Delta V=600$ V across a 1.0 cm gap, $B=0.15$ T};
+\draw[->, thick, red!70!black] (-2.2,0) -- (-1.2,0) node[midway, above] {ions};
+\fill[blue!6] (5.6,-0.6) rectangle (11.5,4.6);
+\foreach \x in {6.2,7.2,...,11.2} \foreach \y in {-0.1,0.9,...,4.4} {\otimesB{(\x,\y)}}
+\draw[line width=2.5pt, gray] (5.6,0.12) -- (5.6,4.6); \draw[line width=2.5pt, gray] (5.6,-0.6) -- (5.6,-0.12);
+\node[left, align=right] at (5.4,2.6) {detector plate\\ (along the\\ field boundary)};
+\node[right] at (5.7,-0.35) {\colorbox{white}{slit $S$}};
+\node[fill=white, inner sep=2pt] at (8.6,4.95) {spectrometer: $\vec B$ into page, $0.15$ T};
+\draw[->, thick, red!70!black] (5.0,0) -- (6.1,0);
+\draw[->] (-1.8,2.5) -- (-1.0,2.5) node[right] {$+x$}; \draw[->] (-1.8,2.5) -- (-1.8,3.3) node[above] {$+y$};
+\end{tikzpicture}
+\end{document}

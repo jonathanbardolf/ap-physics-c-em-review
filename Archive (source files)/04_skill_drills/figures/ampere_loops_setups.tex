@@ -1,0 +1,46 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\dotout}[1]{\draw[thick,fill=white] #1 circle (0.17); \fill #1 circle (0.05);}
+\newcommand{\crossin}[1]{\draw[thick,fill=white] #1 circle (0.17); \draw[thick] #1 ++(-0.12,-0.12) -- ++(0.24,0.24) #1 ++(-0.12,0.12) -- ++(0.24,-0.24);}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% Panel A
+\begin{scope}
+\node[font=\bfseries] at (-2.4,2.2) {A};
+\draw[dashed, thick, blue!70!black] (0,0) circle (1.6);
+\draw[->, thick, blue!70!black] (1.6,0.05) arc (0:25:1.6);
+\node[blue!70!black, right] at (1.45,0.85) {loop};
+\dotout{(-0.6,0.3)} \node[below] at (-0.6,0.05) {$4.0$ A};
+\crossin{(0.55,-0.35)} \node[below] at (0.55,-0.6) {$6.0$ A};
+\dotout{(1.0,2.0)} \node[right] at (1.2,2.0) {$3.0$ A};
+\end{scope}
+% Panel B
+\begin{scope}[xshift=6.2cm]
+\node[font=\bfseries] at (-2.4,2.2) {B};
+\draw[very thick, gray!70] (0,0) circle (1.5);
+\foreach \ang in {0,45,...,315} { \crossin{(\ang:1.5)} }
+\fill[gray!30] (0,0) circle (0.6); \draw[thick] (0,0) circle (0.6);
+\dotout{(0,0)}
+\draw[->] (0,0) -- (210:0.6) node[pos=1.0, left] {$a$};
+\draw[->] (0,0) -- (250:1.5) node[pos=0.75, left] {$b$};
+\fill (1.05,0) circle (1.6pt) node[above] {$Q$};
+\fill (2.3,0) circle (1.6pt) node[above] {$P$};
+\draw[->] (2.6,-1.6) -- (3.2,-1.6) node[right] {$x$};
+\draw[->] (2.6,-1.6) -- (2.6,-1.0) node[above] {$y$};
+\end{scope}
+% Panel C
+\begin{scope}[xshift=12.4cm]
+\node[font=\bfseries] at (-2.4,2.2) {C};
+\fill[gray!25] (-0.7,-1.8) rectangle (0.7,1.8);
+\draw[thick] (-0.7,-1.8) -- (-0.7,1.8) (0.7,-1.8) -- (0.7,1.8);
+\foreach \yy in {-1.2,0,1.2} { \dotout{(-0.3,\yy)} \dotout{(0.3,\yy)} }
+\draw[->] (-2.2,-2.1) -- (2.3,-2.1) node[right] {$x$};
+\draw (0,-2.0) -- (0,-2.2) node[below] {$0$};
+\draw (-0.7,-2.0) -- (-0.7,-2.2) node[below] {$-d$};
+\draw (0.7,-2.0) -- (0.7,-2.2) node[below] {$d$};
+\draw[->] (-2.2,-2.1) -- (-2.2,-1.4) node[above] {$y$};
+\node[align=center, font=\footnotesize] at (0,2.25) {$\vec J$ out of page};
+\end{scope}
+\end{tikzpicture}
+\end{document}
