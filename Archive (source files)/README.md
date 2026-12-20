@@ -2,6 +2,8 @@
 
 **Printable PDFs:** see `PDFs/` — problems and answers are in separate files.
 
+Created by **Jonathan Bardolf** ([@jonathanbardolf](https://github.com/jonathanbardolf)) · [github.com/jonathanbardolf/ap-physics-c-em-review](https://github.com/jonathanbardolf/ap-physics-c-em-review)
+
 Unofficial, student-made review for the current CED (Units 8-13). **Problems are the core**: the notes are deliberately short, and doing problems is how you learn. Read a page of notes, then go solve.
 
 ## 1. What this is
@@ -184,3 +186,5 @@ Total 3 hours; a four-function, scientific or graphing calculator is allowed on 
 ## 9. Copyright note
 
 AP® is a registered trademark of the College Board, which was not involved in producing this resource and does not endorse it. Past FRQ questions are not reproduced here; they are only indexed and linked to their official sources. All worked problems are original.
+
+**License.** The original material here (notes, problems, solutions, keys, drills, prompts, figures) is © Jonathan Bardolf, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): share and adapt it freely for non-commercial use, as long as you credit *Jonathan Bardolf (github.com/jonathanbardolf)* and link the license. Official College Board PDFs (past exams, scoring guidelines, CED, equation sheet) are not covered and remain College Board property.
