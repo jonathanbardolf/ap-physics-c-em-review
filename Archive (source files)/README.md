@@ -187,4 +187,6 @@ Total 3 hours; a four-function, scientific or graphing calculator is allowed on 
 
 AP® is a registered trademark of the College Board, which was not involved in producing this resource and does not endorse it. Past FRQ questions are not reproduced here; they are only indexed and linked to their official sources. All worked problems are original.
 
+**AI use disclosure.** Built by Jonathan Bardolf with Claude (Anthropic). I steered the project throughout and supplied a corpus of my own class notes and other human-made study materials. Working from that, the official AP Course and Exam Description, and released past AP exams, Claude wrote the notes and original problems, and separate AI checker agents independently re-solved and verified every problem. I reviewed the results; errors are possible, so report any you find.
+
 **License.** The original material here (notes, problems, solutions, keys, drills, prompts, figures) is © Jonathan Bardolf, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): share and adapt it freely for non-commercial use, as long as you credit *Jonathan Bardolf (github.com/jonathanbardolf)* and link the license. Official College Board PDFs (past exams, scoring guidelines, CED, equation sheet) are not covered and remain College Board property.

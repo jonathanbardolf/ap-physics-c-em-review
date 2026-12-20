@@ -33,6 +33,10 @@ The files in **6 - LLM Study Files** contain the notes, problems, solutions and 
 2. Upload it to the chat and say something like *"Give me problem u10-wp-03"* or *"Quiz me on Unit 12, start easy."*
 3. Work the problem on paper, then type or photograph your answer to get it graded.
 
+## AI use disclosure
+
+Built by Jonathan Bardolf with Claude (Anthropic). I steered the project throughout and supplied a corpus of my own class notes and other human-made study materials. Working from that, the official AP Course and Exam Description, and released past AP exams, Claude wrote the notes and original problems, and separate AI checker agents independently re-solved and verified every problem. I reviewed the results; errors are possible, so report any you find.
+
 ## Credit and license
 
 © Jonathan Bardolf. The original material (notes, problems, solutions, keys, drills, prompts and figures) is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt it for non-commercial purposes if you credit **Jonathan Bardolf (github.com/jonathanbardolf)**, link the license, and say if you changed anything. See [LICENSE](LICENSE).
